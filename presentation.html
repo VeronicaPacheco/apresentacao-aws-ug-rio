@@ -452,7 +452,7 @@
       <div style="margin-top:14px">
         <span class="pill">Apache Spark</span>
         <span class="pill">AWS S3</span>
-        <span class="pill">Argo Workflows</span>
+        <span class="pill">Scheduler</span>
         <span class="pill">OpenMetadata</span>
       </div>
     </div>
@@ -502,19 +502,19 @@
 <section data-background-color="#080818">
 
   <h2>Era uma vez… muitos clusters EMR</h2>
-  <p>A plataforma de dados era baseada em <strong style="color:#fff">múltiplos clusters Amazon EMR</strong> gerenciados manualmente.</p>
+  <p>A plataforma de dados era baseada em <strong style="color:#fff">~4 clusters Amazon EMR</strong>, separados por tiers de tabelas e orquestrados via Step Functions + Terraform.</p>
   <div class="one-col align-center" style="margin-top:10px">
-    
-      
+
+
       <ul style="margin-top:10px">
-        <li>Clusters dedicados por squad / caso de uso</li>
-        <li>Warmup de cluster para analytics demorava entorno de 20min</li>
-        <li>Configuração manual via console AWS</li>
-        <li>Sem padrão de deploy ou versionamento de configuração (IaC)</li>
-        <li>Escalabilidade limitada (manual) e lenta (warmup)</li>
+        <li>Clusters separados por <strong style="color:#fff">tiers de tabelas</strong> (ex.: um cluster ligado quase o dia todo, outro só de madrugada)</li>
+        <li>Subida e descida automática via <strong style="color:#fff">Step Functions</strong> provisionadas em Terraform</li>
+        <li>Cada cluster iniciava com <strong style="color:#fff">3 instâncias On-Demand</strong> e escalava até 9 via autoscaling nativo do EMR (instâncias Spot)</li>
+        <li>Warmup de cluster para analytics demorava em torno de <strong style="color:#fff">20 min</strong></li>
+        <li>Escalabilidade lenta e custo elevado nas janelas de pico</li>
       </ul>
     </div>
-  
+
 </section>
 
 
